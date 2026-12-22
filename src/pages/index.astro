@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Nosotros from '../components/Nosotros.astro';
+import Investigacion from '../components/Investigacion.astro';
+import Software from '../components/Software.astro';
+import Equipamiento from '../components/Equipamiento.astro';
+import Soporte from '../components/Soporte.astro';
+import Footer from '../components/Footer.astro';
+import ContactModal from '../components/ContactModal.astro';
+---
+
+<BaseLayout>
+    <Header />
+    <Hero />
+    <Nosotros />
+    <Investigacion />
+    <Software />
+    <Equipamiento />
+    <Soporte />
+    <Footer />
+    <ContactModal />
+
+    <script>
+        import '../scripts/main';
+    </script>
+</BaseLayout>

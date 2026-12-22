@@ -1,0 +1,34 @@
+---
+import { contactModal } from '../data/content';
+---
+
+<!-- MODAL -->
+<div class="modal-overlay" id="contactModal">
+    <div class="modal-container">
+        <button class="modal-close" id="closeModal">&times;</button>
+        <div class="modal-header">
+            <h3>{contactModal.heading}</h3>
+        </div>
+
+        <form class="contact-form" id="mainForm">
+            <div class="h-[15px]"></div>
+            <div class="form-group"><input type={contactModal.company.type} name={contactModal.company.name} required placeholder={contactModal.company.placeholder}></div>
+            <div class="form-group"><input type={contactModal.representative.type} name={contactModal.representative.name} required placeholder={contactModal.representative.placeholder}></div>
+            <div class="form-grid">
+                <div class="form-group"><input type={contactModal.email.type} name={contactModal.email.name} required placeholder={contactModal.email.placeholder}></div>
+                <div class="form-group"><input type={contactModal.phone.type} name={contactModal.phone.name} required placeholder={contactModal.phone.placeholder}></div>
+            </div>
+            <div class="form-group">
+                <select name="servicio" required>
+                    <option value="">{contactModal.serviceLabel}</option>
+                    {contactModal.serviceOptions.map((option) => <option value={option.value}>{option.label}</option>)}
+                </select>
+            </div>
+            <div class="form-grid">
+                <div class="form-group"><input type={contactModal.date.type} name={contactModal.date.name} placeholder={contactModal.date.placeholder} required></div>
+                <div class="form-group"><input type={contactModal.time.type} name={contactModal.time.name} placeholder={contactModal.time.placeholder} required></div>
+            </div>
+            <button type="submit" class="btn-gradient btn-block">{contactModal.submit}</button>
+        </form>
+    </div>
+</div>

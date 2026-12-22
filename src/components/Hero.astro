@@ -1,0 +1,19 @@
+---
+import { hero } from '../data/content';
+---
+
+<!-- 1. HERO SECTION (Sin Logo) -->
+<section id="inicio" class="hero">
+    <div class="hero-content fade-in">
+        <h1 class="text-white">{hero.titleLead}<span class="hero-highlight">{hero.titleHighlight}</span><br>{hero.titleTail}</h1>
+        <p class="text-white">{hero.paragraph}</p>
+        <button class="btn-hero-transparent trigger-modal" data-service="">{hero.cta}</button>
+    </div>
+
+    <div class="hero-bg">
+        <video autoplay muted loop playsinline class="hero-video-object">
+            <source src={hero.videoSrc} type="video/mp4" />
+        </video>
+        <div class="hero-overlay"></div>
+    </div>
+</section>

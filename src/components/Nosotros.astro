@@ -1,0 +1,31 @@
+---
+import { Picture } from 'astro:assets';
+import { about } from '../data/content';
+---
+
+<!-- 2. NOSOTROS (Más espacio arriba) -->
+<section id="nosotros" class="section about">
+    <div class="container grid-2 align-center">
+        <div class="text-block fade-up">
+            <span class="badge">{about.badge}</span>
+            <h2>{about.heading}</h2>
+            <p class="lead">{about.lead}</p>
+            {about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+        <div class="stats-block fade-up delay-100">
+            <Picture src={about.image} alt={about.imageAlt} class="about-img-deco" formats={['avif', 'webp']} widths={[850]} sizes="(min-width: 1267px) 568px, (min-width: 992px) calc(45vw - 32px), 90vw" quality={88} loading="lazy" decoding="async" />
+
+            <!-- TARJETA DE 4 DATOS -->
+            <div class="big-stat-card">
+                <div class="stat-grid">
+                    {about.stats.map((stat) => (
+                        <div class="stat-item">
+                            <span class="stat-number" data-val={String(stat.value)} data-plus={stat.plus ? 'true' : undefined}>0</span>
+                            <span class="stat-text">{stat.label}</span>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

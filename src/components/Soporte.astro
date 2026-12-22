@@ -1,0 +1,34 @@
+---
+import { support, type SupportIcon } from '../data/content';
+import Settings from './icons/Settings.astro';
+import FileText from './icons/FileText.astro';
+import BarChart from './icons/BarChart.astro';
+import Wrench from './icons/Wrench.astro';
+
+const iconMap: Record<SupportIcon, typeof Settings> = {
+  settings: Settings,
+  'file-text': FileText,
+  'bar-chart': BarChart,
+  wrench: Wrench,
+};
+---
+
+<!-- 6. SOPORTE TOTAL -->
+<section id="soporte" class="section gradient-section">
+    <div class="container centered-text fade-up">
+        <h2 class="text-white">{support.heading}</h2>
+        <p class="text-white-op">{support.intro}</p>
+
+        <div class="support-grid">
+            {support.cards.map((card) => {
+                const Icon = iconMap[card.icon];
+                return (
+                    <div class="support-card trigger-modal" data-service="Consultoria">
+                        <div class="s-icon-circle"><Icon /></div>
+                        <h4>{card.title}</h4>
+                    </div>
+                );
+            })}
+        </div>
+    </div>
+</section>

@@ -1,0 +1,45 @@
+---
+import { Picture } from 'astro:assets';
+import { equipment } from '../data/content';
+
+const cardSizes = {
+  'video-placeholder': '(min-width: 992px) 707px, 90vw',
+  'bento-bg': '(min-width: 1267px) 471px, (min-width: 992px) calc(36vw - 9.6px), 90vw',
+} as const;
+
+const cardWidths = {
+  'video-placeholder': [420, 640, 860, 1136, 1600],
+  'bento-bg': [420, 480, 640, 860, 1136, 1600],
+} as const;
+---
+
+<!-- 5. EQUIPAMIENTO MÉDICO (Espacio corregido) -->
+<section id="equipamiento" class="section">
+    <div class="container">
+        <div class="section-header fade-up">
+            <h2>{equipment.heading}</h2>
+        </div>
+        <div class="bento-grid">
+            {equipment.cards.map((card) => (
+                <div class={card.itemClass} data-service="Equipamiento">
+                    <Picture
+                        src={card.image}
+                        alt={card.alt}
+                        class={card.mediaClass}
+                        formats={['avif', 'webp']}
+                        widths={[...(card.imgWidths ?? cardWidths[card.mediaClass])]}
+                        sizes={card.imgSizes ?? cardSizes[card.mediaClass]}
+                        quality={card.imgQuality ?? 90}
+                        loading="lazy"
+                        decoding="async"
+                    />
+                    <div class="bento-overlay-grad"></div>
+                    <div class="bento-content">
+                        <h3>{card.title}</h3>
+                        <p>{card.text}</p>
+                    </div>
+                </div>
+            ))}
+        </div>
+    </div>
+</section>

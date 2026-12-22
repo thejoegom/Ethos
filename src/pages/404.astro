@@ -1,0 +1,36 @@
+---
+/**
+ * Página 404 mínima (Fase 5, D-1).
+ * Cloudflare Pages la sirve como dist/404.html con status 404 en cualquier ruta inexistente
+ * (sin ella, Pages devolvía 200 con la home en cualquier ruta: soft-404).
+ * Sin scripts, sin JSON-LD, sin estilos inline y sin URLs externas: solo CSS self-hosted
+ * (fonts.css + global.css → /_astro/*.css) y clases ya existentes del sitio.
+ */
+import '../styles/fonts.css';
+import '../styles/global.css';
+import logo from '../assets/images/logo.png';
+---
+
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página no encontrada | Ethos Clinical</title>
+    <meta name="robots" content="noindex">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+</head>
+<body>
+    <main class="hero gradient-section">
+        <div class="hero-content">
+            <img src={logo.src} alt="Ethos Clinical" class="hero-logo" width={logo.width} height={logo.height} decoding="async">
+            <h1 class="text-white">404 — Página no encontrada</h1>
+            <p class="text-white">La página que buscas no existe o fue movida.</p>
+            <a href="/" class="btn-hero-transparent">Volver al inicio</a>
+        </div>
+    </main>
+</body>
+</html>

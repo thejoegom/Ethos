@@ -1,0 +1,26 @@
+---
+import { Picture } from 'astro:assets';
+import { research } from '../data/content';
+---
+
+<!-- 3. INVESTIGACIÓN CLÍNICA -->
+<section id="investigacion" class="section bg-light">
+    <div class="container">
+        <div class="section-header fade-up">
+            <span class="badge">{research.badge}</span>
+            <h2>{research.heading}</h2>
+            <p>{research.intro}</p>
+        </div>
+        <div class="grid-3 hover-cards">
+            {research.cards.map((card) => (
+                <div class={`photo-card fade-up ${card.delayClass ? `${card.delayClass} ` : ''}trigger-modal`} data-service="Investigacion">
+                    <Picture src={card.image} alt={card.alt} class="card-img" formats={['avif', 'webp']} widths={[400, 640, 800, 960, 1280]} sizes="736px" quality={85} loading="lazy" decoding="async" />
+                    <div class="card-body">
+                        <h3>{card.title}</h3>
+                        <p>{card.text}</p>
+                    </div>
+                </div>
+            ))}
+        </div>
+    </div>
+</section>

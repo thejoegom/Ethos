@@ -1,0 +1,51 @@
+---
+import logo from '../assets/images/logo.png';
+import { footer } from '../data/content';
+import LinkedIn from './icons/LinkedIn.astro';
+import Google from './icons/Google.astro';
+---
+
+<!-- 7. FOOTER -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid-expanded">
+            <div class="footer-col brand-col">
+                {/* [Fase 4 QA] PNG original (mismo archivo que el header, 103KB compartidos): 0 px de diff vs baseline. */}
+                <img src={logo.src} alt={footer.logoAlt} class="footer-logo" width={logo.width} height={logo.height} loading="lazy" decoding="async" />
+                <p>{footer.taglineLine1}<br>{footer.taglineLine2}</p>
+                <div class="social-icons">
+                    <a href={footer.socials[0].href} target="_blank" rel="noopener noreferrer" aria-label={footer.socials[0].label} class="s-icon"><LinkedIn /></a>
+                    <a href={footer.socials[1].href} target="_blank" rel="noopener noreferrer" aria-label={footer.socials[1].label} class="s-icon"><Google /></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>{footer.services.title}</h4>
+                <ul>
+                    {footer.services.links.map((link) => (
+                        <li><a href={link.href} target={link.external ? '_blank' : undefined} rel={link.external ? 'noopener noreferrer' : undefined}>{link.label}</a></li>
+                    ))}
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>{footer.products.title}</h4>
+                <ul>
+                    {footer.products.links.map((link) => (
+                        <li><a href={link.href} target={link.external ? '_blank' : undefined} rel={link.external ? 'noopener noreferrer' : undefined}>{link.label}</a></li>
+                    ))}
+                </ul>
+            </div>
+            <div class="footer-col contact-col">
+                <h4>{footer.contact.title}</h4>
+                <ul>
+                    <li><span>{footer.contact.address}</span></li>
+                    <li><a href={footer.contact.emailHref}>{footer.contact.emailLabel}</a></li>
+                    <li><a href={footer.contact.phoneHref}>{footer.contact.phoneLabel}</a></li>
+                    <li><a href={footer.contact.websiteHref} target="_blank" rel="noopener noreferrer">{footer.contact.websiteLabel}</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>{footer.bottom.copyright} <span class="sep">{footer.bottom.separator}</span> <a href={footer.bottom.creditsHref} target="_blank" rel="noopener noreferrer" class="credits-link">{footer.bottom.creditsLabel}</a></p>
+        </div>
+    </div>
+</footer>

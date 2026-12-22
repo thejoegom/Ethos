@@ -1,0 +1,21 @@
+---
+import logo from '../assets/images/logo.png';
+import { header } from '../data/content';
+---
+
+<!-- HEADER -->
+<header class="header">
+    <div class="container header-inner">
+        <div class="logo-area">
+            {/* [Fase 4 QA] Logo con el PNG original (2478x578): es el único candidato que reproduce exactamente el downscale del baseline (0 px de diff); pesa 103KB y se comparte con el footer. */}
+            <a href={header.homeHref}><img src={logo.src} alt={header.logoAlt} class="logo" width={logo.width} height={logo.height} loading="eager" decoding="async" /></a>
+        </div>
+        <nav class="nav">
+            {header.nav.map((item) => <a href={item.href} class="nav-link">{item.label}</a>)}
+        </nav>
+        <button class="btn-outline-nav trigger-modal" data-service="">
+            <span class="btn-text-mobile">{header.cta.textMobile}</span>
+            <span class="btn-text-desktop">{header.cta.textDesktop}</span>
+        </button>
+    </div>
+</header>
